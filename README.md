@@ -1,4 +1,6 @@
-# Auftragsannahme per E-Mail und Störungsprognose für Heizung und Sanitär
+# HandwerkFlow
+
+**Auftragsannahme per E-Mail und Störungsprognose für Heizung und Sanitär**
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb. Es ist ein Prototyp für den eigenen Rechner und nicht für den Echtbetrieb geprüft. Was das genau heißt, steht unter [Grenzen](#grenzen).
 
@@ -51,15 +53,16 @@ Alle Nachrichten sind synthetisch. Der MAE sagt, um wie viele Beschwerden pro Ta
 
 Voraussetzungen:
 
+- [Git](https://git-scm.com/downloads) zum Herunterladen des Projekts.
 - Python 3.12 oder neuer. Getestet mit 3.14 und 3.15 unter Windows.
 - [Ollama](https://ollama.com/download) für die Felderkennung. Das Sprachmodell ist 4,7 GB groß. Getestet mit Ollama 0.40.26 auf einer Grafikkarte mit 8 GB Speicher, dort dauert eine Nachricht etwa eine Sekunde. Ohne Grafikkarte wurde es nicht getestet.
 - Internet für Installation, Daten und Wettervorhersage.
 
-Alle Befehle werden im Projektordner ausgeführt.
-
-**1. Installieren**
+**1. Herunterladen und installieren**
 
 ```powershell
+git clone https://github.com/AymenJamil02/HandwerkFlow.git
+cd HandwerkFlow
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -67,6 +70,8 @@ ollama pull qwen2.5:7b
 ```
 
 Meldet PowerShell beim Aktivieren, dass Skripts deaktiviert sind, hilft vorher `Set-ExecutionPolicy -Scope Process RemoteSigned` (Rückfrage mit J bestätigen). Das gilt nur für das offene Fenster und ist im zweiten Terminal noch einmal nötig.
+
+Alle weiteren Befehle werden im Projektordner `HandwerkFlow` ausgeführt.
 
 **2. Daten laden und Prognose-Modell trainieren**
 
