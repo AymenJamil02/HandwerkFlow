@@ -9,6 +9,9 @@ __pycache__/
 data/*
 !data/.gitkeep
 
+# Gespeicherte Modelle, werden mit prognose.training neu erzeugt
+modelle/
+
 # Lokale Datenbank des Mini-ERP
 *.db
 
