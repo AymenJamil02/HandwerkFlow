@@ -146,7 +146,7 @@ Ergebnis auf den 59 Testnachrichten:
 Keine Nachricht musste manuell geprüft werden, und bei Name, Adresse und Telefon wurde nichts erfunden.
 
 - **Name, Adresse, Telefon:** Die 100 % gelten nur für diese synthetischen Nachrichten. Dort stehen die Angaben immer sauber und ohne Tippfehler, echte Mails sind schwieriger.
-- **Dringlichkeit:** Wasser in der Wand wurde zweimal nur als mittel statt hoch eingestuft. Die Dringlichkeit muss deshalb immer ein Mensch prüfen.
+- **Dringlichkeit:** Zum Vergleich: Wer immer niedrig sagt, liegt bei 36 von 59 richtig (61,0 %). 8 von 10 dringenden Nachrichten wurden erkannt. Wasser in der Wand wurde zweimal nur als mittel statt hoch eingestuft. Die Dringlichkeit muss deshalb immer ein Mensch prüfen.
 - **Problem:** Die Zählung ist streng und erkennt andere Formulierungen nicht. "Renovierung Bad" zählt zum Beispiel nicht für "Angebot für Badsanierung". Manche Antworten sind aber wirklich zu ungenau, etwa nur "Kostenvoranschlag". Alle Antworten stehen in `testdaten/felder_test.json`.
 - **Warum Punkt 3 nötig ist:** Bei einer Trainingsnachricht schrieb das Modell endlos weiter und lieferte danach in gültigem JSON den erfundenen Namen "John Doe". Eine reine Formprüfung hätte das nicht bemerkt.
 
