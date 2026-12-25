@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Baseline für die Störungsprognose.
 
 ## Problem
 
@@ -65,7 +65,24 @@ Stand des Downloads: 25.12.2026, Zeitraum 11.03.2014 bis 23.12.2026 (4671 Tage).
 
 ## Ergebnisse
 
-Folgt. Hier stehen nur Zahlen aus echten Läufen.
+Hier stehen nur Zahlen aus echten Läufen.
+
+### Störungsprognose
+
+Die Daten sind nach Zeit aufgeteilt: Training bis 2022, Validierung 2023, Test 2024. Die Daten ab 2025 werden für die Bewertung nicht benutzt.
+
+Die Baseline sagt für jeden Tag den Wert vom gleichen Wochentag der Vorwoche voraus. Gemessen wird der MAE, also um wie viele Beschwerden pro Tag die Vorhersage im Schnitt danebenliegt.
+
+| Zeitraum | Bewertete Tage | Beschwerden pro Tag (Mittel) | MAE Baseline |
+| --- | --- | --- | --- |
+| Validierung 2023 | 365 von 365 | 633,8 | 322,4 |
+| Test 2024 | 356 von 366 | 733,4 | 431,1 |
+
+Im Testjahr fallen 10 Tage weg: 5 Tage ohne Daten und die 5 Tage genau eine Woche danach, weil dort der Vergleichswert fehlt. Die beiden Tage mit vermutlich nachgetragenen Meldungen (15.04. und 14.07.2024) sind enthalten. Ohne sie wäre der MAE 424,3.
+
+Die Fehler entstehen fast nur in der kalten Jahreszeit: Von Juni bis September 2024 liegt der MAE bei 27,0, in den übrigen Monaten bei 636,6.
+
+Neu berechnen: `python -m prognose.baseline`
 
 ## Grenzen
 
