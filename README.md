@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten für die Auftragsannahme.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten und Klassifikation für die Auftragsannahme.
 
 ## Problem
 
@@ -97,6 +97,31 @@ Mit `python -m auftragsannahme.handpruefung` werden 40 Nachrichten von Hand eing
 ## Ergebnisse
 
 Hier stehen nur Zahlen aus echten Läufen.
+
+### Klassifikation der Nachrichten
+
+Verglichen werden zwei Methoden:
+
+- **Keyword-Baseline:** Die erste Kategorie, deren Stichwort im Text vorkommt, gewinnt. Ohne Treffer ist es Sonstiges.
+- **TF-IDF + Logistic Regression:** Das Modell lernt aus den Trainingsnachrichten, welche Buchstabengruppen zu welcher Kategorie passen. Die Einstellung wurde per Kreuzvalidierung nur auf dem Training gewählt.
+
+Pro Kategorie liegen drei ganze Anliegen im Test (59 Nachrichten), das Training kennt sie nicht (141 Nachrichten).
+
+| Methode | Accuracy | Macro-F1 |
+| --- | --- | --- |
+| **Keyword-Baseline** | **0,780** | **0,744** |
+| TF-IDF + Logistic Regression | 0,559 | 0,542 |
+
+**Das gelernte Modell schlägt die Baseline nicht.** Mit nur 141 Trainingsnachrichten kennt es zu wenige Wörter, um neue Anliegen richtig einzuordnen. Für das Mini-ERP wird deshalb die Keyword-Baseline benutzt.
+
+![Confusion Matrix für beide Methoden auf den Testnachrichten](bilder/konfusionsmatrix.png)
+
+- Die Baseline ist schwach bei Wartung: Nur 1 von 9 Nachrichten wird erkannt, zum Beispiel fehlen Stichwörter für Legionellenprüfung und Wasserfilter.
+- Bei einer zufälligen Aufteilung sähe es anders aus: Das Modell käme auf eine Accuracy von 0,881 und die Baseline auf 0,847. Dort steht aber für 56 von 59 Testnachrichten das gleiche Anliegen schon im Training. Dieses Ergebnis ist deshalb zu optimistisch.
+- Der Test ist klein, eine Nachricht mehr oder weniger verändert die Accuracy um 1,7 Prozentpunkte.
+- Die Stichwörter stammen nur aus den Trainingsnachrichten. Vorlagen und Stichwörter kommen aber aus demselben Projekt, bei echten Mails wäre die Baseline vermutlich schlechter.
+
+Neu berechnen: `python -m auftragsannahme.klassifikation`
 
 ### Störungsprognose
 
