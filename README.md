@@ -49,7 +49,7 @@ Das erste Skript schreibt `data/beschwerden.csv` (Beschwerden pro Tag) und `data
 Stand des Downloads: 25.12.2026, Zeitraum 11.03.2014 bis 23.12.2026 (4671 Tage).
 
 - **Name des Beschwerdetyps:** Bis zum 10.03.2014 hieß der Typ `HEATING`, danach `HEAT/HOT WATER`. Die Daten beginnen deshalb erst am 11.03.2014. Ab August 2023 taucht vereinzelt die Schreibweise `Heat/Hot Water` auf, im Dezember 2026 gibt es nur noch diese. Das Skript zählt beide.
-- **Fehlende Tage:** Bei den Beschwerden fehlen 6 Tage: 28.06.2019, 11. bis 14.04.2024 und 13.07.2024. An diesen Tagen fehlen alle Meldungen der zuständigen Behörde (HPD), andere Behörden haben normale Zahlen. Es ist also ein Ausfall in den Daten und kein Tag mit null Beschwerden.
+- **Fehlende Tage:** Bei den Beschwerden fehlen 6 Tage: 28.06.2019, 11. bis 14.04.2024 und 13.07.2024. An diesen Tagen fehlen alle Meldungen der zuständigen Behörde (HPD), von anderen Behörden gibt es dagegen Tausende (am 28.06.2019 allerdings auch weniger als sonst). Es ist also sehr wahrscheinlich ein Ausfall in den Daten und kein Tag mit null Beschwerden.
 - **Sprung nach dem Ausfall:** Am 15.04.2024 stehen 2386 Beschwerden in den Daten, am Tag danach 368. Vermutlich wurden Meldungen nachgetragen.
 - **Letzte Tage:** Die neuesten Tage sind bei 311 noch unvollständig. Der Download endet deshalb zwei Tage vor dem aktuellen Datum.
 - **Wetter:** keine fehlenden Tage und keine leeren Werte.
