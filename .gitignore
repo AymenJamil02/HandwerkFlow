@@ -1,0 +1,16 @@
+# Virtuelle Umgebung
+.venv/
+
+# Zwischendateien von Python und pytest
+__pycache__/
+.pytest_cache/
+
+# Rohdaten: Inhalt ignorieren, den leeren Ordner behalten
+data/*
+!data/.gitkeep
+
+# Lokale Datenbank des Mini-ERP
+*.db
+
+# Zugangsdaten
+.env

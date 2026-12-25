@@ -1,0 +1,17 @@
+# Daten und Modelle
+pandas==3.1.2
+scikit-learn==1.10.0
+joblib==1.6.0
+matplotlib==3.11.2
+
+# HTTP-Abfragen (Datendownload, Ollama)
+requests==2.34.2
+
+# Mini-ERP
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+
+# Tests (httpx2 braucht der Test-Client von FastAPI)
+pytest==9.2.0
+httpx2==2.18.2
