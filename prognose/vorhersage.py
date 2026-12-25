@@ -37,6 +37,8 @@ def prognose_7_tage():
     beschwerden = lade_beschwerden(heute - timedelta(days=20), heute - timedelta(days=2))
     wetter = lade_wetter(erster_tag, letzter_tag, url=VORHERSAGE_URL)
     eingaben = baue_eingaben(beschwerden, wetter, erster_tag, letzter_tag)
+    if eingaben[MERKMALE].isna().any(axis=None):
+        raise ValueError("Für die Prognose fehlen Wetter- oder Beschwerdedaten")
 
     prognose = eingaben[["temp_mittel", "temp_min"]].copy()
     prognose["prognose"] = modell.predict(eingaben[MERKMALE]).round().astype(int)

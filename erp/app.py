@@ -5,6 +5,7 @@ Danach im Browser öffnen: http://127.0.0.1:8000/docs
 """
 
 from contextlib import asynccontextmanager
+from datetime import date
 from typing import Literal
 
 import requests
@@ -15,6 +16,7 @@ from auftragsannahme.felder import lies_felder
 from auftragsannahme.keyword_baseline import keyword_kategorie
 from erp import datenbank
 from erp.antwort import baue_entwurf, ist_gasgeruch
+from prognose.vorhersage import prognose_7_tage
 
 
 @asynccontextmanager
@@ -30,6 +32,13 @@ class Nachricht(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)  # nur Leerzeichen zählt als leer
 
     text: str = Field(min_length=1, max_length=5000)
+
+
+class Prognosetag(BaseModel):
+    datum: date
+    temp_mittel: float
+    temp_min: float
+    prognose: int
 
 
 def hole_auftrag(auftrag_id):
@@ -89,3 +98,17 @@ def freigeben(auftrag_id: int):
 def erledigen(auftrag_id: int):
     """Schließt einen freigegebenen Auftrag ab."""
     return wechsle_status(auftrag_id, von="freigegeben", nach="erledigt")
+
+
+@app.get("/prognose")
+def prognose() -> list[Prognosetag]:
+    """Heizungsbeschwerden pro Tag in New York für die nächsten 7 Tage."""
+    try:
+        tage = prognose_7_tage()
+    except FileNotFoundError:
+        raise HTTPException(503, "Modell fehlt, bitte zuerst python -m prognose.training ausführen")
+    except requests.RequestException:
+        raise HTTPException(503, "Wetter- oder Beschwerdedaten sind gerade nicht erreichbar")
+    except ValueError as fehler:
+        raise HTTPException(503, str(fehler))
+    return tage.reset_index().to_dict("records")
