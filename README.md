@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten, Klassifikation und Felderkennung für die Auftragsannahme, Mini-ERP mit Freigabe.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten, Klassifikation und Felderkennung für die Auftragsannahme, Mini-ERP mit Freigabe und Prognose-Endpunkt, Tests.
 
 ## Problem
 
@@ -111,6 +111,7 @@ Danach lässt sich im Browser unter http://127.0.0.1:8000/docs alles ausprobiere
 | `GET /auftraege/{id}/entwurf` | Nachricht und Antwortentwurf ansehen |
 | `POST /auftraege/{id}/freigeben` | Entwurf von Hand freigeben |
 | `POST /auftraege/{id}/erledigt` | Freigegebenen Auftrag abschließen |
+| `GET /prognose` | Vorhergesagte Heizungsbeschwerden in New York für die nächsten 7 Tage |
 
 - **Status:** Jeder Auftrag beginnt als `Entwurf`. Nur ein Mensch kann ihn auf `freigegeben` setzen, danach auf `erledigt`. Andere Wechsel lehnt die API ab. **Es wird nie etwas verschickt.**
 - **Kategorie:** kommt aus der Keyword-Baseline, weil sie im Test besser war als das gelernte Modell.
@@ -118,7 +119,70 @@ Danach lässt sich im Browser unter http://127.0.0.1:8000/docs alles ausprobiere
 - **Kunden:** Ein Kunde gilt als bekannt, wenn der Name und dazu Telefon oder Adresse übereinstimmen. Der Name allein reicht nicht.
 - **Manuell prüfen:** Liefert die Felderkennung nichts Gültiges oder läuft Ollama nicht, wird der Auftrag trotzdem angelegt und mit `manuell_pruefen` markiert. So geht keine Nachricht verloren.
 - **Gasgeruch:** wird zusätzlich mit festen Regeln erkannt, immer als dringend eingestuft und bekommt einen Sicherheitshinweis im Entwurf. Weil auch dieser Entwurf auf die Freigabe wartet, ersetzt das keinen Notdienst.
+- **Prognose:** braucht Internet und das gespeicherte Modell (siehe [Prognose für die nächsten 7 Tage](#prognose-für-die-nächsten-7-tage)). Fehlt etwas davon, antwortet die API mit Fehler 503 und einer Erklärung. Ohne Internet dauert das einige Sekunden, weil jeder Abruf dreimal versucht wird.
 - Es gibt keine Anmeldung. Das Mini-ERP ist nur für den eigenen Rechner gedacht.
+
+### Beispielablauf
+
+`erp/beispiel.py` spielt den ganzen Ablauf mit einer erfundenen Nachricht durch. Ollama und das gespeicherte Prognose-Modell müssen vorhanden sein, und `uvicorn erp.app:app` muss in einem zweiten Terminal laufen.
+
+```powershell
+python -m erp.beispiel
+```
+
+Ausgabe eines echten Laufs am 25.12.2026 mit leerer Datenbank:
+
+```text
+Guten Tag,
+seit heute Morgen ist unsere Heizung komplett ausgefallen, und wir haben zwei kleine Kinder.
+Können Sie bitte schnell jemanden schicken?
+Petra Lindner, Birkenweg 27, 12345 Musterstadt, Tel. 0221 4710016
+
+> POST /nachrichten
+kategorie: Störung Heizung
+name: Petra Lindner
+adresse: Birkenweg 27, 12345 Musterstadt
+telefon: 0221 4710016
+problem: Heizung ganz aus
+dringlichkeit: hoch
+status: Entwurf
+
+> GET /auftraege/1/entwurf
+Guten Tag Petra Lindner,
+
+vielen Dank für Ihre Nachricht. Wir haben Ihre Störung an der Heizung aufgenommen.
+
+Ihr Anliegen: Heizung ganz aus
+
+Wir behandeln Ihre Nachricht als dringend.
+
+Mit freundlichen Grüßen
+Ihr Team vom Musterbetrieb Heizung und Sanitär
+
+Entwurf freigeben? (j/n) j
+
+> POST /auftraege/1/freigeben
+status: freigegeben
+
+> GET /prognose
+2026-12-26: 1335 Beschwerden bei 2.3 °C
+2026-12-27: 1015 Beschwerden bei 5.8 °C
+2026-12-28: 1206 Beschwerden bei 5.5 °C
+2026-12-29: 1389 Beschwerden bei 3.3 °C
+2026-12-30: 1442 Beschwerden bei 1.9 °C
+2026-12-31: 1575 Beschwerden bei 0.9 °C
+2027-01-01: 1135 Beschwerden bei 1.2 °C
+```
+
+Die Prognose gilt für New York und hat mit dem Auftrag aus Musterstadt nichts zu tun. Sie zeigt nur, wie ein Betrieb seine Woche planen könnte.
+
+## Tests
+
+```powershell
+python -m pytest
+```
+
+Die 35 Tests prüfen die Keyword-Klassifikation, die Prüfung der ausgelesenen Felder, die API und die Eingaben der Prognose. Sie laufen ohne Internet und ohne Ollama, beides wird durch feste Werte ersetzt. Wie gut das Sprachmodell und die Prognose sind, zeigen sie deshalb nicht. Das steht unter Ergebnisse.
 
 ## Ergebnisse
 
