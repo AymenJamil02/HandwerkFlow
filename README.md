@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten für die Auftragsannahme.
 
 ## Problem
 
@@ -21,6 +21,7 @@ Das Projekt hat deshalb zwei Teile:
 | `auftragsannahme/` | Testnachrichten, Klassifikation, Felder auslesen |
 | `erp/` | Mini-ERP mit FastAPI und SQLite |
 | `tests/` | Tests mit pytest |
+| `testdaten/` | Erfundene Kundennachrichten mit Labels |
 | `bilder/` | Grafiken für dieses README |
 | `data/` | Rohdaten, nicht im Git |
 
@@ -63,6 +64,35 @@ Stand des Downloads: 25.12.2026, Zeitraum 11.03.2014 bis 23.12.2026 (4671 Tage).
 | Wetter | [Weather data by Open-Meteo.com](https://open-meteo.com/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), der kostenlose Zugang gilt nur für nicht kommerzielle Nutzung. |
 
 Änderungen an den Daten: Die Beschwerden werden pro Tag gezählt, bei den Wetterdaten sind nur die Spalten umbenannt.
+
+## Testnachrichten (synthetisch)
+
+**Alle 200 Kundennachrichten in `testdaten/nachrichten.json` sind erfunden.** Ein Skript setzt sie aus Vorlagen zusammen. Namen und Adressen sind zufällig kombiniert, den Ort Musterstadt gibt es nicht. Die Telefonnummern stammen aus den Bereichen, die die [Bundesnetzagentur für Medienproduktionen freihält](https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html), sie gehören niemandem.
+
+```powershell
+python -m auftragsannahme.nachrichten_erzeugen
+```
+
+| Kategorie | Nachrichten | Was gehört dazu |
+| --- | --- | --- |
+| Störung Heizung | 45 | Heizung, Therme, Wärmepumpe, Heizkörper, Warmwasser |
+| Störung Sanitär | 45 | Rohre, Abfluss, Toilette, Armaturen, Wasserschaden |
+| Wartung | 30 | Regelmäßige Wartung, Prüfungen, Wartungsverträge |
+| Angebot | 30 | Kunde möchte einen Preis für etwas Neues |
+| Rechnung | 25 | Fragen zu Rechnung, Zahlung oder Mahnung |
+| Sonstiges | 25 | Alles andere, zum Beispiel Termin verschieben, Lob, Bewerbung, Werbung |
+
+Zu jeder Nachricht gibt es die richtigen Werte für Kategorie, Name, Adresse, Telefon, Problem und Dringlichkeit. Wie bei echten Mails fehlen manche Angaben: der Name in 27, die Adresse in 78 und die Telefonnummer in 72 Nachrichten. Ein Teil der Texte enthält Tippfehler, ist klein geschrieben oder ohne Umlaute.
+
+Regeln für die Dringlichkeit:
+
+- **hoch** (48 Nachrichten): Gefahr, Wasserschaden, kompletter Ausfall, oder der Kunde schreibt, dass es eilt
+- **mittel** (44): etwas funktioniert nur eingeschränkt, oder es gibt eine Frist
+- **niedrig** (108): kein Zeitdruck, oder der Kunde schreibt, dass es nicht eilt
+
+Die 200 Nachrichten beruhen auf 60 Anliegen mit je drei Formulierungen. Gleiche Sätze kommen deshalb mehrfach vor. Das Feld `vorlage` speichert das Anliegen, damit Training und Test später sauber getrennt werden können.
+
+Mit `python -m auftragsannahme.handpruefung` werden 40 Nachrichten von Hand eingeordnet und mit den Labels verglichen. Das Ergebnis folgt.
 
 ## Ergebnisse
 
