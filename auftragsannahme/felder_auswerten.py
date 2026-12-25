@@ -13,33 +13,24 @@ from pathlib import Path
 import requests
 
 from auftragsannahme.aufteilung import lade_nachrichten, teile_auf
-from auftragsannahme.felder import MODELL, lies_felder
+from auftragsannahme.felder import MODELL, lies_felder, nur_zeichen
 from auftragsannahme.keyword_baseline import vereinfache
 
 FELDER = ["name", "adresse", "telefon", "problem", "dringlichkeit"]
 
 
-def normalisiere(feld, wert):
-    """Macht Schreibweisen vergleichbar, zum Beispiel +49 171 und 0171."""
-    if wert is None:
-        return None
-    if feld == "telefon":
-        return re.sub(r"\D", "", wert.replace("+49", "0"))
-    # Leerzeichen, Punkte und Kommas sollen keine Rolle spielen.
-    return re.sub(r"[^a-z0-9]", "", vereinfache(wert))
-
-
 def wortanfaenge(text):
     """Die ersten 5 Buchstaben aller längeren Wörter, so passt "tropft" zu "tropfen"."""
-    return {wort[:5] for wort in re.findall(r"[a-z]{5,}", vereinfache(text))}
+    return [wort[:5] for wort in re.findall(r"[a-z]{5,}", vereinfache(text))]
 
 
 def ist_richtig(feld, erkannt, label):
     if feld == "problem":
         # Freitext lässt sich nicht genau vergleichen. Grobe Näherung:
         # Mindestens ein wichtiges Wort aus dem Label kommt vor.
-        return bool(wortanfaenge(erkannt) & wortanfaenge(label))
-    return normalisiere(feld, erkannt) == normalisiere(feld, label)
+        return any(anfang in vereinfache(erkannt) for anfang in wortanfaenge(label))
+    # Eine fehlende Angabe (None) wird wie ein leerer Text behandelt.
+    return nur_zeichen(erkannt or "") == nur_zeichen(label or "")
 
 
 def werte_aus(nachrichten):
