@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten, Klassifikation und Felderkennung für die Auftragsannahme.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten, Klassifikation und Felderkennung für die Auftragsannahme, Mini-ERP mit Freigabe.
 
 ## Problem
 
@@ -93,6 +93,32 @@ Regeln für die Dringlichkeit:
 Die 200 Nachrichten beruhen auf 60 Anliegen mit je drei Formulierungen. Gleiche Sätze kommen deshalb mehrfach vor. Das Feld `vorlage` speichert das Anliegen, damit Training und Test später sauber getrennt werden können.
 
 Mit `python -m auftragsannahme.handpruefung` werden 40 Nachrichten von Hand eingeordnet und mit den Labels verglichen. Das Ergebnis folgt.
+
+## Mini-ERP
+
+Das Mini-ERP ist eine API mit FastAPI. Kunden und Aufträge liegen in einer SQLite-Datenbank (`erp.db`, nicht im Git).
+
+```powershell
+uvicorn erp.app:app
+```
+
+Danach lässt sich im Browser unter http://127.0.0.1:8000/docs alles ausprobieren. Für die Felderkennung muss Ollama laufen.
+
+| Endpunkt | Was passiert |
+| --- | --- |
+| `POST /nachrichten` | Nachricht einreichen: Kategorie, Felder, Auftrag und Antwortentwurf entstehen |
+| `GET /auftraege` | Aufträge auflisten, dringende zuerst, optional nach Status gefiltert |
+| `GET /auftraege/{id}/entwurf` | Nachricht und Antwortentwurf ansehen |
+| `POST /auftraege/{id}/freigeben` | Entwurf von Hand freigeben |
+| `POST /auftraege/{id}/erledigt` | Freigegebenen Auftrag abschließen |
+
+- **Status:** Jeder Auftrag beginnt als `Entwurf`. Nur ein Mensch kann ihn auf `freigegeben` setzen, danach auf `erledigt`. Andere Wechsel lehnt die API ab. **Es wird nie etwas verschickt.**
+- **Kategorie:** kommt aus der Keyword-Baseline, weil sie im Test besser war als das gelernte Modell.
+- **Antwortentwurf:** kommt aus einer festen Vorlage, in die die erkannten Felder eingesetzt werden. Fehlen Name, Adresse oder Telefon, fragt der Entwurf danach.
+- **Kunden:** Ein Kunde gilt als bekannt, wenn der Name und dazu Telefon oder Adresse übereinstimmen. Der Name allein reicht nicht.
+- **Manuell prüfen:** Liefert die Felderkennung nichts Gültiges oder läuft Ollama nicht, wird der Auftrag trotzdem angelegt und mit `manuell_pruefen` markiert. So geht keine Nachricht verloren.
+- **Gasgeruch:** wird zusätzlich mit festen Regeln erkannt, immer als dringend eingestuft und bekommt einen Sicherheitshinweis im Entwurf. Weil auch dieser Entwurf auf die Freigabe wartet, ersetzt das keinen Notdienst.
+- Es gibt keine Anmeldung. Das Mini-ERP ist nur für den eigenen Rechner gedacht.
 
 ## Ergebnisse
 
