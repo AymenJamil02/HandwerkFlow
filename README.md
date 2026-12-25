@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Baseline für die Störungsprognose.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Baseline und Modell für die Störungsprognose.
 
 ## Problem
 
@@ -21,6 +21,7 @@ Das Projekt hat deshalb zwei Teile:
 | `auftragsannahme/` | Testnachrichten, Klassifikation, Felder auslesen |
 | `erp/` | Mini-ERP mit FastAPI und SQLite |
 | `tests/` | Tests mit pytest |
+| `bilder/` | Grafiken für dieses README |
 | `data/` | Rohdaten, nicht im Git |
 
 ## Installation
@@ -73,16 +74,26 @@ Die Daten sind nach Zeit aufgeteilt: Training bis 2022, Validierung 2023, Test 2
 
 Die Baseline sagt für jeden Tag den Wert vom gleichen Wochentag der Vorwoche voraus. Gemessen wird der MAE, also um wie viele Beschwerden pro Tag die Vorhersage im Schnitt danebenliegt.
 
-| Zeitraum | Bewertete Tage | Beschwerden pro Tag (Mittel) | MAE Baseline |
-| --- | --- | --- | --- |
-| Validierung 2023 | 365 von 365 | 633,8 | 322,4 |
-| Test 2024 | 356 von 366 | 733,4 | 431,1 |
+Das Modell ist ein `GradientBoostingRegressor`, trainiert mit den Daten bis 2022. Es bekommt Wochentag, Monat, Tagesmittel und Minimum der Temperatur, den Wert vor 7 Tagen und den Mittelwert der Tage 7 bis 13 davor. Neuere Werte bekommt es nicht, weil sie bei einer Vorhersage für 7 Tage noch nicht bekannt sind.
 
-Im Testjahr fallen 10 Tage weg: 5 Tage ohne Daten und die 5 Tage genau eine Woche danach, weil dort der Vergleichswert fehlt. Die beiden Tage mit vermutlich nachgetragenen Meldungen (15.04. und 14.07.2024) sind enthalten. Ohne sie wäre der MAE 424,3.
+| Zeitraum | Bewertete Tage | Beschwerden pro Tag (Mittel) | MAE Baseline | MAE Modell |
+| --- | --- | --- | --- | --- |
+| Validierung 2023 | 365 von 365 | 633,8 | 322,4 | 166,9 |
+| **Test 2024** | 356 von 366 | 733,4 | **431,1** | **230,3** |
 
-Die Fehler entstehen fast nur in der kalten Jahreszeit: Von Juni bis September 2024 liegt der MAE bei 27,0, in den übrigen Monaten bei 636,6.
+![Echte Werte, Modell und Fehler pro Monat im Testjahr 2024](bilder/prognose_2024.png)
 
-Neu berechnen: `python -m prognose.baseline`
+Verglichen wurden vier Einstellungen (Random Forest und dreimal Gradient Boosting). Ausgewählt wurde nur nach dem MAE auf 2023, das Testjahr wurde erst danach benutzt. Die besten drei lagen dort fast gleichauf (166,9 bis 168,3).
+
+**Was das Modell nicht gut kann:**
+
+- Es schätzt meistens zu niedrig, im Testjahr im Schnitt um 205 Beschwerden pro Tag. Besonders die Spitzen an kalten Tagen werden unterschätzt. Wahrscheinlicher Grund: Bei gleicher Kälte gibt es seit 2022 mehr Beschwerden als in den Jahren davor, und das Modell hat vor allem das alte Niveau gelernt.
+- Von Juni bis September ist es nicht besser als die Baseline (MAE 27,5 gegen 27,0). Der Vorteil entsteht in den übrigen Monaten (333,4 gegen 636,6).
+- Getestet wurde mit dem gemessenen Wetter. Eine echte Vorhersage nutzt die Wettervorhersage, die selbst Fehler hat. Der Fehler wird dann eher größer sein.
+
+Im Testjahr fallen 10 Tage weg: 5 Tage ohne Daten und die 5 Tage genau eine Woche danach, weil dort der Vergleichswert fehlt. Die beiden Tage mit vermutlich nachgetragenen Meldungen (15.04. und 14.07.2024) sind enthalten. Ohne sie wäre der MAE der Baseline 424,3.
+
+Neu berechnen: `python -m prognose.baseline` und `python -m prognose.modell`
 
 ## Grenzen
 
