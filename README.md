@@ -123,6 +123,29 @@ Pro Kategorie liegen drei ganze Anliegen im Test (59 Nachrichten), das Training 
 
 Neu berechnen: `python -m auftragsannahme.klassifikation`
 
+### Felder auslesen
+
+**Stand: Der Code ist fertig, die Trefferquoten sind noch nicht gemessen.**
+
+Ein lokales Sprachmodell (`qwen2.5:7b` mit [Ollama](https://ollama.com)) liest Name, Adresse, Telefon, Problem und Dringlichkeit aus der Nachricht. Die Texte verlassen den Rechner nicht.
+
+1. Das Modell bekommt Anweisung, Nachricht und ein JSON-Schema.
+2. Pydantic prüft die Antwort: gültiges JSON, alle Felder vorhanden, erlaubte Dringlichkeit, Telefonnummer mit mindestens 6 Ziffern.
+3. Ist die Antwort ungültig, gibt es einen zweiten Versuch mit der Fehlermeldung.
+4. Ist auch der ungültig, wird die Nachricht als "manuell prüfen" markiert.
+
+```powershell
+ollama pull qwen2.5:7b
+python -m auftragsannahme.felder_auswerten
+```
+
+So wird gezählt:
+
+- **Name, Adresse, Telefon, Dringlichkeit:** müssen mit dem Label übereinstimmen. Groß- und Kleinschreibung, Leerzeichen und Satzzeichen sind egal, `+49` zählt wie `0`. Fehlt eine Angabe im Text, ist nur "leer" richtig.
+- **Problem:** Freitext, deshalb nur eine grobe Näherung. Es zählt als richtig, wenn mindestens ein wichtiges Wort aus dem Label vorkommt.
+- Eine Nachricht mit "manuell prüfen" zählt bei allen Feldern als falsch.
+- Der Prompt darf nur mit den Trainingsnachrichten verbessert werden (`python -m auftragsannahme.felder_auswerten training`). Gemessen wird auf den 59 Testnachrichten.
+
 ### Störungsprognose
 
 Die Daten sind nach Zeit aufgeteilt: Training bis 2022, Validierung 2023, Test 2024. Die Daten ab 2025 werden für die Bewertung nicht benutzt.
