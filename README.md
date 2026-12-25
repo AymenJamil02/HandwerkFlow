@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten und Klassifikation für die Auftragsannahme.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage, synthetische Testnachrichten, Klassifikation und Felderkennung für die Auftragsannahme.
 
 ## Problem
 
@@ -125,14 +125,30 @@ Neu berechnen: `python -m auftragsannahme.klassifikation`
 
 ### Felder auslesen
 
-**Stand: Der Code ist fertig, die Trefferquoten sind noch nicht gemessen.**
-
 Ein lokales Sprachmodell (`qwen2.5:7b` mit [Ollama](https://ollama.com)) liest Name, Adresse, Telefon, Problem und Dringlichkeit aus der Nachricht. Die Texte verlassen den Rechner nicht.
 
 1. Das Modell bekommt Anweisung, Nachricht und ein JSON-Schema.
 2. Pydantic prüft die Antwort: gültiges JSON, alle Felder vorhanden, erlaubte Dringlichkeit, Telefonnummer mit mindestens 6 Ziffern.
-3. Ist die Antwort ungültig, gibt es einen zweiten Versuch mit der Fehlermeldung.
-4. Ist auch der ungültig, wird die Nachricht als "manuell prüfen" markiert.
+3. Name, Adresse und Telefon müssen wirklich in der Nachricht stehen. Erfundene Angaben machen die Antwort ungültig.
+4. Ist die Antwort ungültig, gibt es einen zweiten Versuch mit dem Grund des Fehlers.
+5. Ist auch der ungültig, wird die Nachricht als "manuell prüfen" markiert.
+
+Ergebnis auf den 59 Testnachrichten:
+
+| Feld | Richtig | Trefferquote |
+| --- | --- | --- |
+| Name | 59 von 59 | 100,0 % |
+| Adresse | 59 von 59 | 100,0 % |
+| Telefon | 59 von 59 | 100,0 % |
+| Dringlichkeit | 48 von 59 | 81,4 % |
+| Problem (grobe Näherung) | 32 von 59 | 54,2 % |
+
+Keine Nachricht musste manuell geprüft werden, und bei Name, Adresse und Telefon wurde nichts erfunden.
+
+- **Name, Adresse, Telefon:** Die 100 % gelten nur für diese synthetischen Nachrichten. Dort stehen die Angaben immer sauber und ohne Tippfehler, echte Mails sind schwieriger.
+- **Dringlichkeit:** Wasser in der Wand wurde zweimal nur als mittel statt hoch eingestuft. Die Dringlichkeit muss deshalb immer ein Mensch prüfen.
+- **Problem:** Die Zählung ist streng und erkennt andere Formulierungen nicht. "Renovierung Bad" zählt zum Beispiel nicht für "Angebot für Badsanierung". Manche Antworten sind aber wirklich zu ungenau, etwa nur "Kostenvoranschlag". Alle Antworten stehen in `testdaten/felder_test.json`.
+- **Warum Punkt 3 nötig ist:** Bei einer Trainingsnachricht schrieb das Modell endlos weiter und lieferte danach in gültigem JSON den erfundenen Namen "John Doe". Eine reine Formprüfung hätte das nicht bemerkt.
 
 ```powershell
 ollama pull qwen2.5:7b

@@ -1,0 +1,1713 @@
+[
+  {
+    "id": 3,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Thomas Brandt",
+      "erkannt": "Thomas Brandt",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Mühlbach 42",
+      "erkannt": "Am Mühlbach 42",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Zu wenig Wasserdruck",
+      "erkannt": "Wasserdruck in Küche schwach",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 6,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Lukas Peters",
+      "erkannt": "Lukas Peters",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizkörper tropft",
+      "erkannt": "Heizkörper Pfütze",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 13,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Familie Schulte-Berg",
+      "erkannt": "Familie Schulte-Berg",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Alten Markt 57a, 12345 Musterstadt",
+      "erkannt": "Am Alten Markt 57a, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizkörper tropft",
+      "erkannt": "Wasserpfütze im Bad",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 16,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Tobias Hartmann",
+      "erkannt": "Tobias Hartmann",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Wiesenstr. 82, 12345 Musterstadt",
+      "erkannt": "Wiesenstr. 82, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0221/4710578",
+      "erkannt": "0221/4710578",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Arbeitskosten getrennt ausweisen",
+      "erkannt": "Rechnung fehlt Anteil",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 17,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Ute Böhm",
+      "erkannt": "Ute Böhm",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 221 4710477",
+      "erkannt": "+49 221 4710477",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Zu wenig Wasserdruck",
+      "erkannt": "Wasserdruck zu schwach",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 18,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Karim Nowak",
+      "erkannt": "Karim Nowak",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Bergstraße 1",
+      "erkannt": "Bergstraße 1",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 176 04069089",
+      "erkannt": "+49 176 04069089",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Absperrventil defekt",
+      "erkannt": "Ecventil fest",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "niedrig",
+      "richtig": false
+    }
+  },
+  {
+    "id": 20,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Petra Roth",
+      "erkannt": "Petra Roth",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Rosenweg 6",
+      "erkannt": "Rosenweg 6",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0176 04069086",
+      "erkannt": "0176 04069086",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Rechnung nicht erhalten",
+      "erkannt": "Rechnung per Mail",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 21,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Fatima Franke",
+      "erkannt": "Fatima Franke",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Alten Markt 93",
+      "erkannt": "Am Alten Markt 93",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0171 3920005",
+      "erkannt": "0171 3920005",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Legionellenprüfung mit Frist",
+      "erkannt": "Legionellenprüfung",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 24,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Aylin Ivanova",
+      "erkannt": "Aylin Ivanova",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Arbeitskosten getrennt ausweisen",
+      "erkannt": "Rechnung fehlt Anteil",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 29,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Thomas Nowak",
+      "erkannt": "Thomas Nowak",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Gartenstraße 115, 12345 Musterstadt",
+      "erkannt": "Gartenstraße 115, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Wasserfilter wechseln",
+      "erkannt": "Hauswasserfilter reinigen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 38,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Katharina Schönfeld",
+      "erkannt": "Katharina Schönfeld",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Ahornstraße 21b, 12345 Musterstadt",
+      "erkannt": "Ahornstraße 21b, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "01713920034",
+      "erkannt": "01713920034",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung verliert Druck",
+      "erkannt": "Heizkörper nur halb warm",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 41,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Thomas Franke",
+      "erkannt": "Thomas Franke",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "030 23125599",
+      "erkannt": "030 23125599",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Rechnung doppelt bezahlt",
+      "erkannt": "Geld zurück",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "mittel",
+      "richtig": false
+    }
+  },
+  {
+    "id": 42,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Tobias Maier",
+      "erkannt": "Tobias Maier",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Bergstraße 105",
+      "erkannt": "Bergstraße 105",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für Badsanierung",
+      "erkannt": "Renoovierung Bad",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 43,
+    "manuell_pruefen": false,
+    "name": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 30 23125012",
+      "erkannt": "+49 30 23125012",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Wasserfilter wechseln",
+      "erkannt": "Wasserfilter wechseln",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 46,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Nina Weiß",
+      "erkannt": "Nina Weiß",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "030 23125417",
+      "erkannt": "030 23125417",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung lässt sich nicht regeln",
+      "erkannt": "Heizkörper immer warm",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 47,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "P. Vogt",
+      "erkannt": "P. Vogt",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Wiesenstr. 65c, 12345 Musterstadt",
+      "erkannt": "Wiesenstr. 65c, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Werbung",
+      "erkannt": "Webseite fit machen",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 49,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Markus Böhm",
+      "erkannt": "Markus Böhm",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Ahornstraße 51, 12345 Musterstadt",
+      "erkannt": "Ahornstraße 51, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0176 04069018",
+      "erkannt": "0176 04069018",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Wasserfleck an der Wand",
+      "erkannt": "Wasser austreten",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "mittel",
+      "richtig": false
+    }
+  },
+  {
+    "id": 50,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "A. Ivanova",
+      "erkannt": "A. Ivanova",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Feldstr. 64",
+      "erkannt": "Feldstr. 64",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "030 23125511",
+      "erkannt": "030 23125511",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Neue Kontaktdaten",
+      "erkannt": "Adresse ändern",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 54,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Olga Franke",
+      "erkannt": "Olga Franke",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Rosenweg 49a, 12345 Musterstadt",
+      "erkannt": "Rosenweg 49a, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0176/04069022",
+      "erkannt": "0176/04069022",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Beschwerde über den Service",
+      "erkannt": "niemand meldet sich",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "mittel",
+      "richtig": false
+    }
+  },
+  {
+    "id": 60,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "O. Nowak",
+      "erkannt": "O. Nowak",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Bergstraße 7a, 12345 Musterstadt",
+      "erkannt": "Bergstraße 7a, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "03023125217",
+      "erkannt": "03023125217",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für Badsanierung",
+      "erkannt": "Renovierung Bad",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 68,
+    "manuell_pruefen": false,
+    "name": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Wiesenstr. 71, 12345 Musterstadt",
+      "erkannt": "Wiesenstr. 71, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Absperrventil defekt",
+      "erkannt": "Absperrhahn nicht mehr zudrehbar",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "niedrig",
+      "richtig": false
+    }
+  },
+  {
+    "id": 72,
+    "manuell_pruefen": false,
+    "name": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Feldstr. 48, 12345 Musterstadt",
+      "erkannt": "Feldstr. 48, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 30 23125431",
+      "erkannt": "+49 30 23125431",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizkörper tropft",
+      "erkannt": "Heizkörper undicht",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "niedrig",
+      "richtig": false
+    }
+  },
+  {
+    "id": 75,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Markus Böhm",
+      "erkannt": "Markus Böhm",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Mühlbach 55, 12345 Musterstadt",
+      "erkannt": "Am Mühlbach 55, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizkörper tropft",
+      "erkannt": "Ventil Heizkörper tropft",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 77,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Sabine Brandt",
+      "erkannt": "Sabine Brandt",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Feldstr. 79",
+      "erkannt": "Feldstr. 79",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "02214710616",
+      "erkannt": "02214710616",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Rechnung nicht erhalten",
+      "erkannt": "Rechnung senden",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 82,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Jonas Jäger",
+      "erkannt": "Jonas Jäger",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 176 04069082",
+      "erkannt": "+49 176 04069082",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Gasleitung prüfen",
+      "erkannt": "Gasleitungen prüfen lassen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 83,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "K. Roth",
+      "erkannt": "K. Roth",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Rosenweg 36, 12345 Musterstadt",
+      "erkannt": "Rosenweg 36, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "03023125780",
+      "erkannt": "03023125780",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Rechnung nicht erhalten",
+      "erkannt": "Rechnung fehlt",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "mittel",
+      "richtig": false
+    }
+  },
+  {
+    "id": 94,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Tobias Lindner",
+      "erkannt": "Tobias Lindner",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Ahornstraße 7, 12345 Musterstadt",
+      "erkannt": "Ahornstraße 7, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 171 3920050",
+      "erkannt": "+49 171 3920050",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für Gäste-WC",
+      "erkannt": "Angebot für WC",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 102,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Jürgen Peters",
+      "erkannt": "Jürgen Peters",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Ahornstraße 44, 12345 Musterstadt",
+      "erkannt": "Ahornstraße 44, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für Badsanierung",
+      "erkannt": "Renovierung Bad",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 104,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Ewa Franke",
+      "erkannt": "Ewa Franke",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Schulstraße 19a, 12345 Musterstadt",
+      "erkannt": "Schulstraße 19a, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Werbung",
+      "erkannt": "Neuer Katalog",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 108,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Nina Peters",
+      "erkannt": "Nina Peters",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Lindenweg 5, 12345 Musterstadt",
+      "erkannt": "Lindenweg 5, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "017604069067",
+      "erkannt": "017604069067",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung verliert Druck",
+      "erkannt": "Manometer im roten Bereich",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 113,
+    "manuell_pruefen": false,
+    "name": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0171 3920025",
+      "erkannt": "0171 3920025",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Absperrventil defekt",
+      "erkannt": "Eckventil fest",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 118,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Familie Ivanova",
+      "erkannt": "Familie Ivanova",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0176/04069092",
+      "erkannt": "0176/04069092",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für Gäste-WC",
+      "erkannt": "Angebot für WC",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 122,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Familie Yilmaz",
+      "erkannt": "Familie Yilmaz",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0171 3920077",
+      "erkannt": "0171 3920077",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung lässt sich nicht regeln",
+      "erkannt": "Drehregler Heizkörper kaputt",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "niedrig",
+      "richtig": false
+    }
+  },
+  {
+    "id": 124,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Renate Demir",
+      "erkannt": "Renate Demir",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Gartenstraße 44, 12345 Musterstadt",
+      "erkannt": "Gartenstraße 44, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "017604069021",
+      "erkannt": "017604069021",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Zu wenig Wasserdruck",
+      "erkannt": "Wasserdruck in Küche zu schwach",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 130,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Sabine Lindner",
+      "erkannt": "Sabine Lindner",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0176/04069021",
+      "erkannt": "0176/04069021",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Gasleitung prüfen",
+      "erkannt": "Gasleitung prüfen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 131,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Aylin Weiß",
+      "erkannt": "Aylin Weiß",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Bergstraße 29c, 12345 Musterstadt",
+      "erkannt": "Bergstraße 29c, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0171/3920051",
+      "erkannt": "0171/3920051",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung verliert Druck",
+      "erkannt": "Heizkörper nur halb warm",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 136,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Lukas Vogt",
+      "erkannt": "Lukas Vogt",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 30 23125401",
+      "erkannt": "+49 30 23125401",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Wasserfleck an der Wand",
+      "erkannt": "Wasser austreten, Wand nass",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 140,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Stefan Ivanova",
+      "erkannt": "Stefan Ivanova",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Feldstr. 46, 12345 Musterstadt",
+      "erkannt": "Feldstr. 46, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für barrierefreie Dusche",
+      "erkannt": "Preis ebenerdige Dusche",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 145,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Olga Maier",
+      "erkannt": "Olga Maier",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Absperrventil defekt",
+      "erkannt": "Absperrhahn nicht zudrehen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 146,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Dieter Maier",
+      "erkannt": "Dieter Maier",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0176 04069011",
+      "erkannt": "0176 04069011",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Wasserfleck an der Wand",
+      "erkannt": "Wasser austreten",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 149,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Fatima Böhm",
+      "erkannt": "Fatima Böhm",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Ahornstraße 93b, 12345 Musterstadt",
+      "erkannt": "Ahornstraße 93b, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 176 04069067",
+      "erkannt": "+49 176 04069067",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für barrierefreie Dusche",
+      "erkannt": "Badewanne ersetzen",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 151,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Jonas Schönfeld",
+      "erkannt": "Jonas Schönfeld",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Mühlbach 41",
+      "erkannt": "Am Mühlbach 41",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 176 04069092",
+      "erkannt": "+49 176 04069092",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für Gäste-WC",
+      "erkannt": "Kostenvoranschlag",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 152,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Ute Ivanova",
+      "erkannt": "Ute Ivanova",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Beschwerde über den Service",
+      "erkannt": "Monteur zu spät",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "mittel",
+      "richtig": false
+    }
+  },
+  {
+    "id": 153,
+    "manuell_pruefen": false,
+    "name": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Wiesenstr. 13, 12345 Musterstadt",
+      "erkannt": "Wiesenstr. 13, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 171 3920023",
+      "erkannt": "+49 171 3920023",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Neue Kontaktdaten",
+      "erkannt": "alte Kontaktdaten loeschen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 161,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Ewa Roth",
+      "erkannt": "Ewa Roth",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Alten Markt 22, 12345 Musterstadt",
+      "erkannt": "Am Alten Markt 22, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Wasserfleck an der Wand",
+      "erkannt": "Wasser austreten in Küche",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "mittel",
+      "richtig": false
+    }
+  },
+  {
+    "id": 162,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Renate Demir",
+      "erkannt": "Renate Demir",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Alten Markt 98b, 12345 Musterstadt",
+      "erkannt": "Am Alten Markt 98b, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung lässt sich nicht regeln",
+      "erkannt": "Drehregler Heizkörper kaputt",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "niedrig",
+      "richtig": false
+    }
+  },
+  {
+    "id": 165,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Thomas Hartmann",
+      "erkannt": "Thomas Hartmann",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Zu wenig Wasserdruck",
+      "erkannt": "Dusche nur noch dünner Strahl",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 168,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Aylin Ivanova",
+      "erkannt": "Aylin Ivanova",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Ahornstraße 40a, 12345 Musterstadt",
+      "erkannt": "Ahornstraße 40a, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "02214710691",
+      "erkannt": "02214710691",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Gasleitung prüfen",
+      "erkannt": "Regelmäßige Prüfung Gasleitungen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 169,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Karim Vogt",
+      "erkannt": "Karim Vogt",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Feldstr. 36, 12345 Musterstadt",
+      "erkannt": "Feldstr. 36, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0221/4710714",
+      "erkannt": "0221/4710714",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung verliert Druck",
+      "erkannt": "Manometer im roten Bereich",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 171,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Stefan Lindner",
+      "erkannt": "Stefan Lindner",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Wasserfilter wechseln",
+      "erkannt": "Hauswasserfilter reinigen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 175,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Stefan Schulte-Berg",
+      "erkannt": "Stefan Schulte-Berg",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 171 3920091",
+      "erkannt": "+49 171 3920091",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Heizung lässt sich nicht regeln",
+      "erkannt": "Heizung nicht mehr funktioniert",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "hoch",
+      "erkannt": "hoch",
+      "richtig": true
+    }
+  },
+  {
+    "id": 178,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Mehmet Maier",
+      "erkannt": "Mehmet Maier",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 171 3920035",
+      "erkannt": "+49 171 3920035",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Legionellenprüfung mit Frist",
+      "erkannt": "Legionellenprüfung nachweisen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 179,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Renate Böhm",
+      "erkannt": "Renate Böhm",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Schulstraße 42, 12345 Musterstadt",
+      "erkannt": "Schulstraße 42, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "030/23125655",
+      "erkannt": "030/23125655",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Beschwerde über den Service",
+      "erkannt": "Flur dreckig",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 180,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Familie Maier",
+      "erkannt": "Familie Maier",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Rosenweg 72, 12345 Musterstadt",
+      "erkannt": "Rosenweg 72, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "problem": {
+      "label": "Angebot für barrierefreie Dusche",
+      "erkannt": "Wanne für Duschen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 182,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Markus Ivanova",
+      "erkannt": "Markus Ivanova",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0171 3920015",
+      "erkannt": "0171 3920015",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Rechnung doppelt bezahlt",
+      "erkannt": "Doppelter Betrag abgezogen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 183,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Katharina Roth",
+      "erkannt": "Katharina Roth",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0171/3920097",
+      "erkannt": "0171/3920097",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Werbung",
+      "erkannt": "Website optimieren",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 186,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "S. Böhm",
+      "erkannt": "S. Böhm",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "+49 176 04069082",
+      "erkannt": "+49 176 04069082",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Arbeitskosten getrennt ausweisen",
+      "erkannt": "Fehlendes Arbit auf Rechnung",
+      "richtig": false
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  },
+  {
+    "id": 191,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "Markus Brandt",
+      "erkannt": "Markus Brandt",
+      "richtig": true
+    },
+    "adresse": {
+      "label": null,
+      "erkannt": null,
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0176 04069021",
+      "erkannt": "0176 04069021",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Legionellenprüfung mit Frist",
+      "erkannt": "Legionellenprüfung",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "mittel",
+      "erkannt": "mittel",
+      "richtig": true
+    }
+  },
+  {
+    "id": 199,
+    "manuell_pruefen": false,
+    "name": {
+      "label": "P. Jäger",
+      "erkannt": "P. Jäger",
+      "richtig": true
+    },
+    "adresse": {
+      "label": "Am Alten Markt 18, 12345 Musterstadt",
+      "erkannt": "Am Alten Markt 18, 12345 Musterstadt",
+      "richtig": true
+    },
+    "telefon": {
+      "label": "0221 4710744",
+      "erkannt": "0221 4710744",
+      "richtig": true
+    },
+    "problem": {
+      "label": "Rechnung doppelt bezahlt",
+      "erkannt": "Doppelter Betrag abgezogen",
+      "richtig": true
+    },
+    "dringlichkeit": {
+      "label": "niedrig",
+      "erkannt": "niedrig",
+      "richtig": true
+    }
+  }
+]
