@@ -21,6 +21,7 @@ BESCHWERDEN_URL = "https://data.cityofnewyork.us/resource/{}.json"
 DATENSAETZE = ["76ig-c548", "erm2-nwe9"]  # 2010 bis 2019, ab 2020
 
 WETTER_URL = "https://archive-api.open-meteo.com/v1/archive"
+VORHERSAGE_URL = "https://api.open-meteo.com/v1/forecast"
 BREITE, LAENGE = 40.78, -73.97  # Central Park
 
 
@@ -63,8 +64,11 @@ def lade_beschwerden(start, ende):
     return beschwerden.sort_values("datum")
 
 
-def lade_wetter(start, ende):
-    """Lädt Tagesmittel, Minimum und Maximum der Temperatur in Grad Celsius."""
+def lade_wetter(start, ende, url=WETTER_URL):
+    """Lädt Tagesmittel, Minimum und Maximum der Temperatur in Grad Celsius.
+
+    Mit url=VORHERSAGE_URL kommt die Wettervorhersage statt der Vergangenheit.
+    """
     parameter = {
         "latitude": BREITE,
         "longitude": LAENGE,
@@ -73,7 +77,7 @@ def lade_wetter(start, ende):
         "daily": "temperature_2m_mean,temperature_2m_min,temperature_2m_max",
         "timezone": "America/New_York",
     }
-    tage = hole_json(WETTER_URL, parameter)["daily"]
+    tage = hole_json(url, parameter)["daily"]
     print(f"Wetter: {len(tage['time'])} Tage")
     return pd.DataFrame(
         {

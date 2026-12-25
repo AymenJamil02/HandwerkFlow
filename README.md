@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Baseline und Modell für die Störungsprognose.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten, Störungsprognose mit Baseline, Modell und 7-Tage-Vorhersage.
 
 ## Problem
 
@@ -94,6 +94,31 @@ Verglichen wurden vier Einstellungen (Random Forest und dreimal Gradient Boostin
 Im Testjahr fallen 10 Tage weg: 5 Tage ohne Daten und die 5 Tage genau eine Woche danach, weil dort der Vergleichswert fehlt. Die beiden Tage mit vermutlich nachgetragenen Meldungen (15.04. und 14.07.2024) sind enthalten. Ohne sie wäre der MAE der Baseline 424,3.
 
 Neu berechnen: `python -m prognose.baseline` und `python -m prognose.modell`
+
+### Prognose für die nächsten 7 Tage
+
+```powershell
+python -m prognose.training
+python -m prognose.vorhersage
+```
+
+`training` trainiert die ausgewählte Einstellung noch einmal mit allen geladenen Daten und speichert das Modell in `modelle/` (nicht im Git). `vorhersage` lädt das Modell, die neuesten Beschwerden und die Wettervorhersage von Open-Meteo.
+
+Beispiel aus einem echten Lauf am 25.12.2026, trainiert mit 4652 Tagen bis zum 23.12.2026:
+
+| Datum | Temperatur Mittel | Temperatur Minimum | Vorhergesagte Beschwerden |
+| --- | --- | --- | --- |
+| 26.12.2026 | 2,3 °C | -0,3 °C | 1335 |
+| 27.12.2026 | 5,8 °C | 3,6 °C | 1015 |
+| 28.12.2026 | 5,5 °C | 3,2 °C | 1206 |
+| 29.12.2026 | 3,3 °C | 1,6 °C | 1389 |
+| 30.12.2026 | 1,9 °C | -0,4 °C | 1442 |
+| 31.12.2026 | 0,9 °C | -0,7 °C | 1575 |
+| 01.01.2027 | 1,2 °C | -0,4 °C | 1135 |
+
+- Der gemessene MAE von 230,3 gehört zu dem Modell, das nur Daten bis 2022 kennt. Für das neu trainierte Modell gibt es noch keine Messung, weil es alle bekannten Daten schon gesehen hat.
+- Die Prognose ist wahrscheinlich eher zu niedrig: An ähnlich kalten Tagen (0,5 bis 6 °C im Dezember und Januar seit Dezember 2025) lag der Median bei 1623 Beschwerden.
+- Bei 311 fehlen die neuesten zwei Tage. Für die letzten beiden Prognosetage wird deshalb der Wert von vor 14 statt vor 7 Tagen benutzt. Auf 2023 hat das den Fehler nicht vergrößert (MAE 164,7 statt 166,9).
 
 ## Grenzen
 
