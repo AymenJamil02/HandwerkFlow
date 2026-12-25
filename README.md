@@ -2,7 +2,7 @@
 
 Portfolio-Projekt für einen fiktiven Heizungs- und Sanitärbetrieb.
 
-**Stand:** in Arbeit. Bisher steht nur die Projektstruktur.
+**Stand:** in Arbeit. Bisher fertig: Projektstruktur, Download und Prüfung der Daten.
 
 ## Problem
 
@@ -33,9 +33,35 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Daten und Lizenzen
+## Daten laden
 
-Folgt.
+Die Rohdaten liegen nicht im Git. So werden sie neu geladen und geprüft (aus dem Projektordner):
+
+```powershell
+python -m prognose.daten_laden
+python -m prognose.daten_pruefen
+```
+
+Das erste Skript schreibt `data/beschwerden.csv` (Beschwerden pro Tag) und `data/wetter.csv` (Temperatur pro Tag). Das zweite sucht nach fehlenden Tagen, doppelten Tagen und leeren Werten.
+
+### Was in den Daten auffällt
+
+Stand des Downloads: 25.12.2026, Zeitraum 11.03.2014 bis 23.12.2026 (4671 Tage).
+
+- **Name des Beschwerdetyps:** Bis zum 10.03.2014 hieß der Typ `HEATING`, danach `HEAT/HOT WATER`. Die Daten beginnen deshalb erst am 11.03.2014. Ab August 2023 taucht vereinzelt die Schreibweise `Heat/Hot Water` auf, im Dezember 2026 gibt es nur noch diese. Das Skript zählt beide.
+- **Fehlende Tage:** Bei den Beschwerden fehlen 6 Tage: 28.06.2019, 11. bis 14.04.2024 und 13.07.2024. An diesen Tagen fehlen alle Meldungen der zuständigen Behörde (HPD), andere Behörden haben normale Zahlen. Es ist also ein Ausfall in den Daten und kein Tag mit null Beschwerden.
+- **Sprung nach dem Ausfall:** Am 15.04.2024 stehen 2386 Beschwerden in den Daten, am Tag danach 368. Vermutlich wurden Meldungen nachgetragen.
+- **Letzte Tage:** Die neuesten Tage sind bei 311 noch unvollständig. Der Download endet deshalb zwei Tage vor dem aktuellen Datum.
+- **Wetter:** keine fehlenden Tage und keine leeren Werte.
+
+## Quellen und Lizenzen
+
+| Daten | Quelle | Nutzung |
+| --- | --- | --- |
+| Beschwerden | NYC Open Data, 311 Service Requests: [2010 bis 2019](https://data.cityofnewyork.us/d/76ig-c548) und [ab 2020](https://data.cityofnewyork.us/d/erm2-nwe9) | Keine bestimmte Lizenz genannt. Laut [NYC Administrative Code § 23-502](https://nycadmincode.readthedocs.io/t23/c05/index.html) ohne Lizenzpflicht und ohne Nutzungsbeschränkung. |
+| Wetter | [Weather data by Open-Meteo.com](https://open-meteo.com/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), der kostenlose Zugang gilt nur für nicht kommerzielle Nutzung. |
+
+Änderungen an den Daten: Die Beschwerden werden pro Tag gezählt, bei den Wetterdaten sind nur die Spalten umbenannt.
 
 ## Ergebnisse
 
